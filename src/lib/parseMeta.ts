@@ -65,6 +65,26 @@ export function getDisplayImage(meta: MetaData): string {
   return meta.ogImage || meta.twitterImage
 }
 
+export function rewriteMetaUrls(meta: MetaData, fetchedUrl: string): MetaData {
+  try {
+    const parsed = new URL(fetchedUrl)
+    if (!parsed.hostname.includes('localhost')) return meta
+
+    const localhostHost = `localhost:${parsed.port || '3000'}`
+    const rewrite = (val: string) => val.replace(/fullstack\.trade/g, localhostHost)
+
+    return {
+      ...meta,
+      ogImage: rewrite(meta.ogImage),
+      ogUrl: rewrite(meta.ogUrl),
+      twitterImage: rewrite(meta.twitterImage),
+      allMeta: meta.allMeta.map((m) => ({ ...m, content: rewrite(m.content) })),
+    }
+  } catch {
+    return meta
+  }
+}
+
 export function getDomain(url: string): string {
   try {
     return new URL(url).hostname

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { parseMeta, type MetaData } from './lib/parseMeta'
+import { parseMeta, rewriteMetaUrls, type MetaData } from './lib/parseMeta'
 import { MetadataPanel } from './components/MetadataPanel'
 import { GooglePreview } from './components/GooglePreview'
 import { TwitterPreview } from './components/TwitterPreview'
@@ -33,7 +33,8 @@ export default function App() {
         throw new Error(detail)
       }
       const parsed = parseMeta(html)
-      setMeta(parsed)
+      const rewritten = rewriteMetaUrls(parsed, trimmed)
+      setMeta(rewritten)
       setFetchedUrl(trimmed)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to fetch metadata')

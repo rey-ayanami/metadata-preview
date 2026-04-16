@@ -18,13 +18,11 @@ export function TwitterPreview({ meta, url }: Props) {
         {image ? (
           <div className="twitter-image-wrapper">
             <img src={image} alt="" className="twitter-image" />
-            <div className="twitter-overlay">
-              <span className="twitter-overlay-title">{title || 'Untitled'}</span>
-            </div>
+            <div className="twitter-title-badge">{title || 'Untitled'}</div>
           </div>
         ) : (
           <div className="twitter-no-image">
-            <span className="twitter-overlay-title">{title || 'Untitled'}</span>
+            <span className="twitter-no-image-title">{title || 'Untitled'}</span>
           </div>
         )}
         <div className="twitter-domain">From {domain}</div>
